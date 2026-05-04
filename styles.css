@@ -144,3 +144,37 @@ body {
     font-weight: 500;
     min-height: 1.5rem;
 }
+
+/* =========================================
+   DISEÑO RESPONSIVE (MEDIA QUERIES)
+   ========================================= */
+
+/* 1. Diseño por defecto (Para Celulares) */
+.form__row {
+    display: grid;
+    /* En celulares, usa 1 sola columna (1 fraction) */
+    grid-template-columns: 1fr; 
+    gap: 0;
+}
+
+/* 2. Regla para Pantallas Medianas y Grandes (Tablets y PCs) */
+/* Se activa SOLAMENTE cuando la pantalla tiene al menos 600px de ancho */
+@media (min-width: 600px) {
+    
+    /* Hacemos el contenedor principal un poco más ancho para que quepan las 2 columnas */
+    .container {
+        max-width: 650px; 
+    }
+
+    /* Cambiamos la fila a 2 columnas iguales */
+    .form__row {
+        grid-template-columns: 1fr 1fr; 
+        gap: var(--spacing-md); /* Agregamos espacio horizontal entre las columnas */
+    }
+
+    /* Como la fila ya tiene 'gap', le quitamos el margen inferior 
+       a los grupos para que no haya doble espacio y se vea alineado */
+    .form__group {
+        margin-bottom: var(--spacing-sm); 
+    }
+}

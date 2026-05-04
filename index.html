@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario con Buenas Prácticas</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js" defer></script>
+</head>
+<body>
+
+    <main class="container">
+        <form id="registro-form" class="form" novalidate aria-labelledby="form-title">
+            
+            <header class="form__header">
+                <h1 id="form-title">Crea tu cuenta</h1>
+                <p>Por favor, completa tus datos a continuación.</p>
+            </header>
+
+            <fieldset class="form__fieldset">
+                <legend class="form__legend">Datos de Usuario</legend>
+
+                <div class="form__group">
+                    <label for="nombre" class="form__label">Nombre completo</label>
+                    <input type="text" id="nombre" class="form__input" placeholder="Ej. Ana Gómez" autocomplete="name">
+                    <span class="form__error" id="error-nombre" aria-live="polite"></span>
+                </div>
+
+                <div class="form__group">
+                    <label for="email" class="form__label">Correo electrónico</label>
+                    <input type="email" id="email" class="form__input" placeholder="ana@ejemplo.com" autocomplete="email">
+                    <span class="form__error" id="error-email" aria-live="polite"></span>
+                </div>
+
+                <div class="form__group">
+                    <label for="telefono" class="form__label">Teléfono (10 dígitos)</label>
+                    <input type="tel" id="telefono" class="form__input" placeholder="0991234567" autocomplete="tel">
+                    <span class="form__error" id="error-telefono" aria-live="polite"></span>
+                </div>
+
+                <div class="form__group">
+                    <label for="password" class="form__label">Contraseña</label>
+                    <input type="password" id="password" class="form__input" placeholder="Mínimo 8 caracteres">
+                    <span class="form__error" id="error-password" aria-live="polite"></span>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="form__submit">Registrarse</button>
+            <div id="mensaje-exito" class="form__success" aria-live="polite"></div>
+
+        </form>
+    </main>
+
+</body>
+</html>

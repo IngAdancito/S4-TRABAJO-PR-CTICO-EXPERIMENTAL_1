@@ -1,0 +1,146 @@
+/* Variables CSS (Custom Properties) */
+:root {
+    --color-bg: #f3f4f6;
+    --color-surface: #ffffff;
+    --color-text: #1f2937;
+    --color-text-muted: #6b7280;
+    --color-primary: #3b82f6;
+    --color-primary-hover: #2563eb;
+    --color-error: #ef4444;
+    --color-success: #10b981;
+    --color-border: #d1d5db;
+    
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    
+    --radius: 8px;
+    --transition: 0.2s ease-in-out;
+}
+
+/* Reset básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: var(--spacing-md);
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+}
+
+/* Estilos del Formulario */
+.form {
+    background-color: var(--color-surface);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.form__header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.form__header p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin-top: var(--spacing-sm);
+}
+
+.form__fieldset {
+    border: none;
+}
+
+/* Ocultamos el legend visualmente pero lo dejamos para lectores de pantalla */
+.form__legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.form__group {
+    margin-bottom: var(--spacing-md);
+}
+
+.form__label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: var(--spacing-sm);
+    font-size: 0.95rem;
+}
+
+.form__input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form__input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Clases dinámicas de validación gestionadas por JS */
+.form__input.is-invalid {
+    border-color: var(--color-error);
+}
+
+.form__input.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.form__error {
+    display: block;
+    color: var(--color-error);
+    font-size: 0.85rem;
+    margin-top: var(--spacing-sm);
+    min-height: 1.2rem; /* Evita saltos en la interfaz cuando aparece el texto */
+}
+
+.form__submit {
+    width: 100%;
+    padding: 0.85rem;
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition);
+    margin-top: var(--spacing-sm);
+}
+
+.form__submit:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.form__success {
+    color: var(--color-success);
+    text-align: center;
+    margin-top: var(--spacing-md);
+    font-weight: 500;
+    min-height: 1.5rem;
+}
